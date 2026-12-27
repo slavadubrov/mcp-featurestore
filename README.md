@@ -1,5 +1,14 @@
 # FeatureStoreLite MCP Server Example
 
+![Store and retrieve feature vectors over MCP. MCP client, feature tools, sqlite.](docs/workflow.svg)
+
+With [uv](https://docs.astral.sh/uv/) and Make, run these commands from the repository root. Python 3.14 is the default.
+
+```sh
+make setup
+make test
+```
+
 A small MCP server, built with the FastMCP API of the official MCP Python SDK (v1), that stores and returns ML feature vectors from a local SQLite database. It is the companion code for the article [MCP Server Tutorial: Build with Python, uv, and FastMCP](https://slavadubrov.github.io/blog/2025/06/10/mcp-server-tutorial-uv-fastmcp/).
 
 The server exposes:

@@ -3,14 +3,30 @@
 Run with: uv run python test_server.py
 """
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
 import anyio
 from mcp.shared.memory import create_connected_server_and_client_session
 
-from database import get_db_connection
-from featurestore_server import mcp
+import database
 
 
 async def main() -> None:
+    with (
+        TemporaryDirectory() as root,
+        patch.object(
+            database, "get_db_path", return_value=str(Path(root) / "features.db")
+        ),
+    ):
+        database.init_db()
+        await check_tools()
+
+
+async def check_tools() -> None:
+    from featurestore_server import mcp
+
     async with create_connected_server_and_client_session(mcp._mcp_server) as client:
         tools = {tool.name for tool in (await client.list_tools()).tools}
         assert tools == {"get_feature", "store_feature", "list_features"}, tools
@@ -37,10 +53,6 @@ async def main() -> None:
             )
             assert bad.isError, bad_vector
 
-    conn = get_db_connection()
-    conn.execute("DELETE FROM features WHERE key LIKE 'test_%'")
-    conn.commit()
-    conn.close()
     print("All checks passed.")
 
 

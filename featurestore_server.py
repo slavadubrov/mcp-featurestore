@@ -69,7 +69,9 @@ def get_feature(key: str) -> str:
         conn.close()
 
     if row is None:
-        raise ValueError(f"Feature '{key}' not found. Call list_features for valid keys.")
+        raise ValueError(
+            f"Feature '{key}' not found. Call list_features for valid keys."
+        )
     return json.dumps(
         {
             "key": key,

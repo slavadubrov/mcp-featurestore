@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="464" viewBox="0 0 840 464" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="light" aria-labelledby="mcp-wrong-key-title mcp-wrong-key-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="mcp-wrong-key-title">Three calls after a wrong key</title><desc id="mcp-wrong-key-desc">The model asks for the key user_999. The server answers with an error: Feature user_999 not found. Call list_features for valid keys. The model picks list_features and gets product_abc and user_123. Then it asks for user_123 and gets the vector and the metadata.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="mcp-wrong-key-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17211B"/></marker><marker id="mcp-wrong-key-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#F2148E"/></marker></defs>
+<rect width="840" height="464" rx="14" fill="#F7F7F4"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#17211B">An error message tells the model which tool to call next</text>
+<text x="32" y="86" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">The model asks, the host sends</text>
+<text x="416" y="86" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">The server answers</text>
+<rect x="32" y="100" width="324" height="58" rx="10" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="48" y="125" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" fill="#17211B">get_feature</text>
+<text x="48" y="145" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#59645E">{"key": "user_999"}</text>
+<path d="M356 129H412" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mcp-wrong-key-arrow-flow)"/>
+<rect x="416" y="100" width="392" height="74" rx="10" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="432" y="122" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#59645E">isError: true</text>
+<text x="432" y="142" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B">Feature 'user_999' not found.</text>
+<text x="432" y="162" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#C50E72">Call list_features for valid keys.</text>
+<path d="M536 174V200H194V226" fill="none" stroke="#F2148E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#mcp-wrong-key-arrow-fail)"/>
+<rect x="32" y="230" width="324" height="58" rx="10" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="48" y="255" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" fill="#17211B">list_features</text>
+<text x="48" y="275" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#59645E">{}</text>
+<path d="M356 259H412" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mcp-wrong-key-arrow-flow)"/>
+<rect x="416" y="230" width="392" height="58" rx="10" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="432" y="264" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">["product_abc", "user_123"]</text>
+<path d="M536 288V314H194V340" fill="none" stroke="#F2148E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#mcp-wrong-key-arrow-fail)"/>
+<rect x="32" y="344" width="324" height="58" rx="10" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="48" y="369" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" fill="#17211B">get_feature</text>
+<text x="48" y="389" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#59645E">{"key": "user_123"}</text>
+<path d="M356 373H412" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mcp-wrong-key-arrow-flow)"/>
+<rect x="416" y="344" width="392" height="58" rx="10" fill="#FFFFFF" stroke="#0B6B45" stroke-width="1.5"/>
+<text x="432" y="369" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">"vector": [0.1, 0.2, -0.5, 0.8, …],</text>
+<text x="432" y="388" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">"metadata": {"segment": "premium", …}</text>
+<path d="M32 436h28" fill="none" stroke="#F2148E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#mcp-wrong-key-arrow-fail)"/><text x="70" y="440.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">the model picks the next call</text>
+<text x="808" y="440" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">The answers are from a real run.</text>
+</svg>

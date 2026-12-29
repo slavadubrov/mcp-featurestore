@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="410" viewBox="0 0 840 410" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="light" aria-labelledby="mcp-tools-title mcp-tools-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="mcp-tools-title">Which part of the table each tool and the resource reach</title><desc id="mcp-tools-desc">The same table four times, with the columns key, vector, metadata and created_at. The resource schema://main reads the header. The tool list_features reads the key column. The tool get_feature reads key, vector and metadata of one row. The tool store_feature replaces the whole row: after store_feature with the vector 1.0 and no metadata, the old metadata is gone.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="mcp-tools-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17211B"/></marker><marker id="mcp-tools-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#F2148E"/></marker></defs>
+<rect width="840" height="410" rx="14" fill="#F7F7F4"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#17211B">Each tool reads or replaces a different part of one table</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#59645E">The table features in features.db, with its two sample rows.</text>
+<text x="32" y="116" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#17211B">schema://main</text>
+<text x="408" y="116" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">resource</text>
+<text x="32" y="138" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">The columns and their types. The host decides when to read it.</text>
+<rect x="32" y="150" width="376" height="78" rx="4" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<path d="M32 176h376" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 202h376" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="150" width="376" height="26" rx="5" fill="#FFFFFF" stroke="#0B6B45" stroke-width="2.5"/>
+<text x="40" y="167.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#17211B">key</text>
+<text x="40" y="193.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">user_123</text>
+<text x="40" y="219.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">product_abc</text>
+<text x="144" y="167.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#17211B">vector</text>
+<text x="144" y="193.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">[0.1, …]</text>
+<text x="144" y="219.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">[0.7, …]</text>
+<text x="232" y="167.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#17211B">metadata</text>
+<text x="232" y="193.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">{"type":…}</text>
+<text x="232" y="219.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">{"type":…}</text>
+<text x="324" y="167.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#17211B">created_at</text>
+<text x="324" y="193.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">2026-12…</text>
+<text x="324" y="219.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">2026-12…</text>
+<text x="432" y="116" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#17211B">list_features()</text>
+<text x="808" y="116" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">tool</text>
+<text x="432" y="138" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">Every key.</text>
+<rect x="432" y="150" width="376" height="78" rx="4" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<path d="M432 176h376" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M432 202h376" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432" y="176" width="104" height="52" rx="5" fill="#FFFFFF" stroke="#0B6B45" stroke-width="2.5"/>
+<text x="440" y="167.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">key</text>
+<text x="440" y="193.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#17211B">user_123</text>
+<text x="440" y="219.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#17211B">product_abc</text>
+<text x="544" y="167.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">vector</text>
+<text x="544" y="193.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">[0.1, …]</text>
+<text x="544" y="219.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">[0.7, …]</text>
+<text x="632" y="167.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">metadata</text>
+<text x="632" y="193.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">{"type":…}</text>
+<text x="632" y="219.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">{"type":…}</text>
+<text x="724" y="167.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">created_at</text>
+<text x="724" y="193.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">2026-12…</text>
+<text x="724" y="219.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">2026-12…</text>
+<text x="32" y="274" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#17211B">get_feature("user_123")</text>
+<text x="408" y="274" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">tool</text>
+<text x="32" y="296" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">One row, without created_at.</text>
+<rect x="32" y="308" width="376" height="78" rx="4" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<path d="M32 334h376" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 360h376" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="334" width="284" height="26" rx="5" fill="#FFFFFF" stroke="#0B6B45" stroke-width="2.5"/>
+<text x="40" y="325.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">key</text>
+<text x="40" y="351.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#17211B">user_123</text>
+<text x="40" y="377.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">product_abc</text>
+<text x="144" y="325.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">vector</text>
+<text x="144" y="351.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#17211B">[0.1, …]</text>
+<text x="144" y="377.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">[0.7, …]</text>
+<text x="232" y="325.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">metadata</text>
+<text x="232" y="351.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#17211B">{"type":…}</text>
+<text x="232" y="377.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">{"type":…}</text>
+<text x="324" y="325.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">created_at</text>
+<text x="324" y="351.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">2026-12…</text>
+<text x="324" y="377.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">2026-12…</text>
+<text x="432" y="274" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#C50E72">store_feature("user_123", [1.0])</text>
+<text x="808" y="274" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">tool</text>
+<text x="432" y="296" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">Replaces the whole row. The old metadata is gone.</text>
+<rect x="432" y="308" width="376" height="78" rx="4" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<path d="M432 334h376" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M432 360h376" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432" y="334" width="376" height="26" rx="5" fill="#FDECF5" stroke="#F2148E" stroke-width="2.5"/>
+<text x="440" y="325.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">key</text>
+<text x="440" y="351.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#C50E72">user_123</text>
+<text x="440" y="377.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">product_abc</text>
+<text x="544" y="325.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">vector</text>
+<text x="544" y="351.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#C50E72">[1.0]</text>
+<text x="544" y="377.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">[0.7, …]</text>
+<text x="632" y="325.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">metadata</text>
+<text x="632" y="351.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#C50E72">NULL</text>
+<text x="632" y="377.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">{"type":…}</text>
+<text x="724" y="325.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">created_at</text>
+<text x="724" y="351.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#C50E72">new time</text>
+<text x="724" y="377.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#59645E">2026-12…</text>
+</svg>

@@ -1,15 +1,40 @@
 [project]
 name = "mcp-featurestore"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Companion code for an MCP server tutorial: three tools and one resource over a SQLite feature table"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
-dependencies = [
-    "mcp[cli]>=1.28,<2",
-]
+dependencies = ["mcp[cli]>=2.4,<3"]
 
 [dependency-groups]
-dev = ["ruff", "pyrefly", "skylos", "pytest"]
+dev = [
+    "pyrefly",
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test_server.py"]
+pythonpath = ["."]
+
+[tool.ruff]
+# With 90, the formatter leaves both files exactly as the article prints them.
+line-length = 90
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.skylos]
+exclude = [".env", ".env.*", ".skylos"]
+# Pyrefly checks the types here, and there is no pre-commit file.
+ignore = ["SKY-R101", "SKY-R104"]
+
+[tool.skylos.gate]
+max_high = 0
+max_quality = 100000 # complexity and style findings are advice
 
 [tool.uv]
 exclude-newer = "7 days"

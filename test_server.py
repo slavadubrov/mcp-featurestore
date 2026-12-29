@@ -1,60 +1,69 @@
-"""Call the server's tools through an in-memory MCP client session.
+"""Call the server's tools and its resource through an in-memory MCP client."""
 
-Run with: uv run python test_server.py
-"""
-
-from pathlib import Path
-from tempfile import TemporaryDirectory
-from unittest.mock import patch
+import json
 
 import anyio
-from mcp.shared.memory import create_connected_server_and_client_session
+import pytest
+from mcp import Client
 
 import database
 
 
-async def main() -> None:
-    with (
-        TemporaryDirectory() as root,
-        patch.object(
-            database, "get_db_path", return_value=str(Path(root) / "features.db")
-        ),
-    ):
-        database.init_db()
-        await check_tools()
+@pytest.fixture(autouse=True)
+def own_database(tmp_path, monkeypatch):
+    """Each test gets a new database with the two sample rows."""
+    monkeypatch.setattr(database, "get_db_path", lambda: str(tmp_path / "features.db"))
+    database.init_db()
 
 
-async def check_tools() -> None:
+def with_client(action):
+    # The import opens the database, so it must come after own_database.
     from featurestore_server import mcp
 
-    async with create_connected_server_and_client_session(mcp._mcp_server) as client:
-        tools = {tool.name for tool in (await client.list_tools()).tools}
-        assert tools == {"get_feature", "store_feature", "list_features"}, tools
+    async def run():
+        async with Client(mcp) as client:
+            return await action(client)
 
-        schema = await client.read_resource("schema://main")
-        assert "CREATE TABLE" in schema.contents[0].text
-
-        found = await client.call_tool("get_feature", {"key": "user_123"})
-        assert not found.isError and "premium" in found.content[0].text
-
-        missing = await client.call_tool("get_feature", {"key": "nope"})
-        assert missing.isError and "not found" in missing.content[0].text
-
-        stored = await client.call_tool(
-            "store_feature",
-            {"key": "test_item", "vector": [0.5, 0.5], "metadata": {"type": "test"}},
-        )
-        assert not stored.isError, stored.content[0].text
-
-        # FastMCP parses a JSON string argument, and Python's parser accepts NaN.
-        for bad_vector in ([], ["a"], "[1, NaN]"):
-            bad = await client.call_tool(
-                "store_feature", {"key": "test_bad", "vector": bad_vector}
-            )
-            assert bad.isError, bad_vector
-
-    print("All checks passed.")
+    return anyio.run(run)
 
 
-if __name__ == "__main__":
-    anyio.run(main)
+def call(name, **arguments):
+    return with_client(lambda client: client.call_tool(name, arguments))
+
+
+def test_the_server_offers_three_tools_and_the_schema():
+    tools = with_client(lambda client: client.list_tools()).tools
+    assert {tool.name for tool in tools} == {
+        "get_feature",
+        "store_feature",
+        "list_features",
+    }
+    schema = with_client(lambda client: client.read_resource("schema://main"))
+    assert "CREATE TABLE" in schema.contents[0].text
+
+
+def test_a_lookup_returns_vector_and_metadata():
+    found = call("get_feature", key="user_123")
+    assert not found.is_error
+    feature = json.loads(found.content[0].text)
+    assert len(feature["vector"]) == 8
+    assert feature["metadata"]["segment"] == "premium"
+
+
+def test_the_error_for_an_unknown_key_names_the_next_tool():
+    missing = call("get_feature", key="user_999")
+    assert missing.is_error
+    assert "Call list_features for valid keys." in missing.content[0].text
+
+
+def test_a_second_store_replaces_the_whole_row():
+    assert not call("store_feature", key="user_123", vector=[1.0]).is_error
+    feature = json.loads(call("get_feature", key="user_123").content[0].text)
+    assert feature == {"key": "user_123", "vector": [1.0], "metadata": None}
+
+
+# The SDK parses a JSON string argument, and Python's parser accepts NaN.
+@pytest.mark.parametrize("vector", [[], ["a"], "[1, NaN]"])
+def test_a_vector_without_finite_numbers_is_not_stored(vector):
+    assert call("store_feature", key="bad", vector=vector).is_error
+    assert call("get_feature", key="bad").is_error

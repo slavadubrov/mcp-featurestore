@@ -2,13 +2,14 @@
 import json
 from typing import Annotated, Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 
 from database import get_db_connection, init_db
 
 # Initialize the MCP Server
-mcp = FastMCP("FeatureStoreLite")
+mcp = MCPServer("FeatureStoreLite")
 
 # Ensure DB is ready when server starts
 init_db()
@@ -55,8 +56,8 @@ def store_feature(
 
 
 @mcp.tool()
-def get_feature(key: str) -> str:
-    """Return the vector and metadata stored under key, as JSON.
+def get_feature(key: str) -> dict[str, Any]:
+    """Return the vector and metadata stored under key.
 
     Call list_features first if you do not know the key.
     """
@@ -69,26 +70,21 @@ def get_feature(key: str) -> str:
         conn.close()
 
     if row is None:
-        raise ValueError(
-            f"Feature '{key}' not found. Call list_features for valid keys."
-        )
-    return json.dumps(
-        {
-            "key": key,
-            "vector": json.loads(row[0]),
-            "metadata": json.loads(row[1]) if row[1] else None,
-        },
-        indent=2,
-    )
+        raise ToolError(f"Feature '{key}' not found. Call list_features for valid keys.")
+    return {
+        "key": key,
+        "vector": json.loads(row[0]),
+        "metadata": json.loads(row[1]) if row[1] else None,
+    }
 
 
 @mcp.tool()
-def list_features() -> str:
-    """Return a JSON array of every stored feature key."""
+def list_features() -> list[str]:
+    """Return every stored feature key."""
     conn = get_db_connection()
     try:
         rows = conn.execute("SELECT key FROM features").fetchall()
-        return json.dumps([row[0] for row in rows])
+        return [row[0] for row in rows]
     finally:
         conn.close()
 

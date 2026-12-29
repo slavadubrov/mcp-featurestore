@@ -18,3 +18,6 @@ features.db
 
 # tmp files
 tmp.ipynb
+# Skylos cache
+.skylos/
+.env
